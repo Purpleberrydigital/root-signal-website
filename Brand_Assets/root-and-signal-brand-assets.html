@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Root & Signal — Brand Assets</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#263229;
+    --linen:#F3EEE2;
+    --sage:#7C8B6F;
+    --ochre:#B8863B;
+    --rust:#A85B3F;
+    --chalk:#FBF9F4;
+    --line: rgba(38,50,41,0.14);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--linen);
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    line-height:1.6;
+  }
+  .wrap{max-width:980px;margin:0 auto;padding:0 32px;}
+  h1,h2,h3{font-family:'Fraunces', serif; margin:0; color:var(--ink);}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--rust);
+    display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:"";width:22px;height:1px;background:var(--rust);display:inline-block;}
+
+  /* HERO */
+  .hero{
+    padding:100px 0 80px;
+    border-bottom:1px solid var(--line);
+    position:relative;
+    overflow:hidden;
+  }
+  .hero .wrap{position:relative; z-index:2;}
+  .ring-field{
+    position:absolute;
+    right:-140px; top:-120px;
+    width:520px;height:520px;
+    z-index:1;
+    opacity:.9;
+  }
+  .hero h1{
+    font-size:76px;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    line-height:1.02;
+    margin-top:18px;
+  }
+  .hero h1 em{
+    font-style:italic;
+    font-weight:500;
+    color:var(--rust);
+  }
+  .hero p.lede{
+    max-width:520px;
+    font-size:19px;
+    margin-top:22px;
+    color:#3d4a3a;
+  }
+  .doc-meta{
+    margin-top:44px;
+    display:flex;
+    gap:36px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--sage);
+    text-transform:uppercase;
+    letter-spacing:.06em;
+  }
+
+  section{padding:64px 0; border-bottom:1px solid var(--line);}
+  section > .eyebrow{margin-bottom:18px;}
+  section h2{font-size:34px; font-weight:600; max-width:620px;}
+  section .intro{max-width:600px; margin-top:14px; color:#3d4a3a; font-size:16px;}
+
+  /* NAME OPTIONS */
+  .name-pick{
+    margin-top:36px;
+    background:var(--ink);
+    color:var(--chalk);
+    border-radius:4px;
+    padding:38px 42px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:24px;
+  }
+  .name-pick .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--ochre);
+  }
+  .name-pick h3{color:var(--chalk); font-size:38px; margin-top:8px;}
+  .name-pick .tagline{font-family:'Fraunces', serif; font-style:italic; color:#cdd6c6; margin-top:8px; font-size:17px;}
+  .name-pick .mark{flex-shrink:0;}
+
+  .alt-names{
+    margin-top:22px;
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .alt-names div{
+    background:var(--chalk);
+    padding:20px 24px;
+  }
+  .alt-names .n{font-family:'Fraunces', serif; font-weight:600; font-size:19px;}
+  .alt-names .r{font-size:13px; color:#5c6a58; margin-top:4px;}
+
+  /* POSITIONING */
+  .pos-grid{
+    margin-top:30px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .pos-grid > div{background:var(--chalk); padding:26px 30px;}
+  .pos-grid .label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px; text-transform:uppercase; letter-spacing:.1em; color:var(--sage);
+  }
+  .pos-grid p{margin:10px 0 0; font-size:15px;}
+  .pos-full{background:var(--chalk); padding:30px 34px; margin-top:1px; grid-column:1/3;}
+
+  /* COLOR */
+  .palette{
+    margin-top:34px;
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    gap:14px;
+  }
+  .swatch{border-radius:3px; overflow:hidden;}
+  .swatch .fill{height:110px;}
+  .swatch .info{background:var(--chalk); padding:12px 12px 16px; border:1px solid var(--line); border-top:none;}
+  .swatch .name{font-size:13px; font-weight:600;}
+  .swatch .hex{font-family:'IBM Plex Mono', monospace; font-size:11px; color:#5c6a58; margin-top:2px;}
+
+  /* TYPE */
+  .type-block{margin-top:36px; border-top:1px solid var(--line);}
+  .type-row{padding:26px 0; border-bottom:1px solid var(--line); display:grid; grid-template-columns:180px 1fr; gap:24px; align-items:baseline;}
+  .type-row .role{font-family:'IBM Plex Mono', monospace; font-size:11px; text-transform:uppercase; letter-spacing:.1em; color:var(--rust);}
+  .type-row .role span{display:block; font-family:'Work Sans'; text-transform:none; letter-spacing:0; color:var(--sage); font-size:12px; margin-top:4px;}
+  .display-sample{font-family:'Fraunces', serif; font-size:44px; font-weight:600;}
+  .display-sample em{font-style:italic; font-weight:500; color:var(--rust);}
+  .body-sample{font-family:'Work Sans'; font-size:17px; max-width:520px;}
+  .mono-sample{font-family:'IBM Plex Mono', monospace; font-size:14px; color:var(--ink);}
+
+  /* MARK / LOGO */
+  .mark-showcase{
+    margin-top:36px;
+    display:grid;
+    grid-template-columns:280px 1fr;
+    gap:40px;
+    align-items:center;
+  }
+  .mark-box{
+    background:var(--ink);
+    border-radius:4px;
+    display:flex; align-items:center; justify-content:center;
+    padding:40px;
+  }
+  .mark-notes p{margin:0 0 14px; font-size:15px;}
+  .mark-notes strong{color:var(--rust);}
+
+  /* MASTHEAD MOCKUP */
+  .masthead-mockup{
+    margin-top:36px;
+    background:var(--chalk);
+    border:1px solid var(--line);
+    border-radius:4px;
+    overflow:hidden;
+  }
+  .masthead-top{
+    background:var(--ink);
+    color:var(--chalk);
+    padding:30px 40px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .masthead-top .lockup{display:flex; align-items:center; gap:16px;}
+  .masthead-top .word{font-family:'Fraunces', serif; font-size:26px; font-weight:600;}
+  .masthead-top .word em{font-style:italic; font-weight:500; color:var(--ochre);}
+  .masthead-top .issue{font-family:'IBM Plex Mono', monospace; font-size:11px; color:#cdd6c6; text-transform:uppercase; letter-spacing:.08em;}
+  .masthead-body{padding:38px 40px;}
+  .masthead-body .kicker{font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--rust); text-transform:uppercase; letter-spacing:.1em;}
+  .masthead-body h3{font-size:30px; margin-top:10px; max-width:460px;}
+  .masthead-body p{font-size:15px; max-width:440px; margin-top:12px; color:#3d4a3a;}
+  .citation-chip{
+    display:inline-flex; align-items:center; gap:8px;
+    margin-top:18px;
+    background:var(--linen);
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:6px 14px 6px 8px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:#3d4a3a;
+  }
+  .citation-chip .dot{width:8px;height:8px;border-radius:50%;background:var(--sage);}
+
+  /* PILLARS */
+  .pillars{margin-top:34px; display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line);}
+  .pillar{background:var(--chalk); padding:26px 22px;}
+  .pillar .num{font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--sage);}
+  .pillar h4{font-family:'Fraunces', serif; font-size:19px; font-weight:600; margin-top:10px;}
+  .pillar p{font-size:13.5px; margin-top:8px; color:#4a5648;}
+
+  /* VOICE TABLE */
+  .voice-table{margin-top:34px; display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line); border:1px solid var(--line);}
+  .voice-col{background:var(--chalk); padding:26px 30px;}
+  .voice-col h4{font-family:'IBM Plex Mono', monospace; font-size:12px; text-transform:uppercase; letter-spacing:.1em;}
+  .voice-col.do h4{color:var(--sage);}
+  .voice-col.dont h4{color:var(--rust);}
+  .voice-col ul{margin:16px 0 0; padding-left:18px;}
+  .voice-col li{margin-bottom:10px; font-size:14.5px;}
+
+  footer{padding:50px 0 80px; text-align:center;}
+  footer p{font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--sage); text-transform:uppercase; letter-spacing:.1em;}
+
+  @media (max-width:760px){
+    .hero h1{font-size:44px;}
+    .pos-grid, .pillars, .voice-table, .palette, .alt-names{grid-template-columns:1fr;}
+    .mark-showcase{grid-template-columns:1fr;}
+    .ring-field{display:none;}
+    .type-row{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <svg class="ring-field" viewBox="0 0 520 520" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="260" cy="260" r="230" fill="none" stroke="#7C8B6F" stroke-opacity="0.35" stroke-width="1"/>
+    <circle cx="260" cy="260" r="190" fill="none" stroke="#7C8B6F" stroke-opacity="0.4" stroke-width="1"/>
+    <circle cx="260" cy="260" r="150" fill="none" stroke="#B8863B" stroke-opacity="0.55" stroke-width="1.5"/>
+    <circle cx="260" cy="260" r="112" fill="none" stroke="#7C8B6F" stroke-opacity="0.4" stroke-width="1"/>
+    <circle cx="260" cy="260" r="76" fill="none" stroke="#A85B3F" stroke-opacity="0.7" stroke-width="2"/>
+    <circle cx="260" cy="260" r="42" fill="none" stroke="#263229" stroke-opacity="0.5" stroke-width="1"/>
+    <circle cx="260" cy="260" r="10" fill="#A85B3F"/>
+  </svg>
+  <div class="wrap">
+    <div class="eyebrow">Brand Assets Document</div>
+    <h1>Root <em>&amp;</em><br>Signal</h1>
+    <p class="lede">A newsletter identity for new health technology and everyday tips, grounded every time in the studies that back them up.</p>
+    <div class="doc-meta">
+      <span>Prepared for Purple9</span>
+      <span>v1.0 — July 2026</span>
+      <span>Warm &amp; Natural direction</span>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">01 — Name</div>
+    <h2>The recommended name, and four honest alternates.</h2>
+    <p class="intro">"Root" carries the herbal, grounded, natural-wellness side. "Signal" carries the tech and data side — the thing worth paying attention to inside the noise. Together they promise exactly what the newsletter delivers: filtered, trustworthy attention.</p>
+
+    <div class="name-pick">
+      <div>
+        <div class="tag">Recommended</div>
+        <h3>Root &amp; Signal</h3>
+        <div class="tagline">Grounded health. Backed by data.</div>
+      </div>
+      <svg class="mark" width="90" height="90" viewBox="0 0 90 90">
+        <circle cx="45" cy="45" r="40" fill="none" stroke="#7C8B6F" stroke-opacity="0.5" stroke-width="1"/>
+        <circle cx="45" cy="45" r="30" fill="none" stroke="#B8863B" stroke-opacity="0.7" stroke-width="1.5"/>
+        <circle cx="45" cy="45" r="19" fill="none" stroke="#A85B3F" stroke-width="2"/>
+        <circle cx="45" cy="45" r="4" fill="#FBF9F4"/>
+      </svg>
+    </div>
+
+    <div class="alt-names">
+      <div>
+        <div class="n">The Sprout Report</div>
+        <div class="r">Playful, implies early growth — good if the tone should skew younger and lighter.</div>
+      </div>
+      <div>
+        <div class="n">Evergreen Evidence</div>
+        <div class="r">Leans hardest into "backed by studies" — best if credibility is the #1 selling point over warmth.</div>
+      </div>
+      <div>
+        <div class="n">Wellspring Weekly</div>
+        <div class="r">Softest and most literary of the set; strong if cadence is genuinely weekly and tone is calm.</div>
+      </div>
+      <div>
+        <div class="n">Field Notes: Health</div>
+        <div class="r">Positions it as a researcher's notebook — good fit if you want a more editorial, less "brand-y" feel.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">02 — Positioning</div>
+    <h2>What this newsletter is, and who it's for.</h2>
+    <div class="pos-grid">
+      <div>
+        <div class="label">Mission</div>
+        <p>Cut through health-tech hype and wellness-influencer noise by surfacing the tools and habits actually worth adopting — and showing the study behind each one, in plain language.</p>
+      </div>
+      <div>
+        <div class="label">Audience</div>
+        <p>Health-curious professionals and wellness practitioners who are tired of miracle claims, want tech that earns its place in their routine, and will act on a tip once they trust the source.</p>
+      </div>
+      <div class="pos-full">
+        <div class="label">Positioning statement</div>
+        <p>For readers who want to feel better without falling for the next fad, Root &amp; Signal is the newsletter that translates new health technology and everyday habits into short, doable calls — each one traced back to the research it's built on. Unlike biohacking newsletters that chase novelty, we chase evidence first.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">03 — Color Palette</div>
+    <h2>Warm, natural, and legible — with one sharp accent for "this is the data" moments.</h2>
+    <div class="palette">
+      <div class="swatch">
+        <div class="fill" style="background:#263229;"></div>
+        <div class="info"><div class="name">Moss Ink</div><div class="hex">#263229</div></div>
+      </div>
+      <div class="swatch">
+        <div class="fill" style="background:#F3EEE2;"></div>
+        <div class="info"><div class="name">Warm Linen</div><div class="hex">#F3EEE2</div></div>
+      </div>
+      <div class="swatch">
+        <div class="fill" style="background:#7C8B6F;"></div>
+        <div class="info"><div class="name">Sage</div><div class="hex">#7C8B6F</div></div>
+      </div>
+      <div class="swatch">
+        <div class="fill" style="background:#B8863B;"></div>
+        <div class="info"><div class="name">Ochre Root</div><div class="hex">#B8863B</div></div>
+      </div>
+      <div class="swatch">
+        <div class="fill" style="background:#A85B3F;"></div>
+        <div class="info"><div class="name">Rust Signal</div><div class="hex">#A85B3F</div></div>
+      </div>
+      <div class="swatch">
+        <div class="fill" style="background:#FBF9F4; border:1px solid #e4ddcc;"></div>
+        <div class="info"><div class="name">Soft Chalk</div><div class="hex">#FBF9F4</div></div>
+      </div>
+    </div>
+    <p class="intro" style="margin-top:22px;">Usage: Moss Ink and Warm Linen carry most of the page. Sage marks secondary UI and dividers. Ochre Root is for headlines and CTAs. Rust Signal is reserved — use it only to flag "this claim has a citation," a stat, or a highlighted takeaway, so it keeps its meaning.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">04 — Typography</div>
+    <h2>A characterful serif for headlines, a quiet sans for reading, a mono for data.</h2>
+    <div class="type-block">
+      <div class="type-row">
+        <div class="role">Display<span>Fraunces</span></div>
+        <div class="display-sample">New tech, <em>old-fashioned</em> proof.</div>
+      </div>
+      <div class="type-row">
+        <div class="role">Body<span>Work Sans</span></div>
+        <div class="body-sample">A 2025 sleep-tracker study found the biggest gains came not from the device, but from the habit it nudged people toward. That's the kind of tip we run.</div>
+      </div>
+      <div class="type-row">
+        <div class="role">Utility / Data<span>IBM Plex Mono</span></div>
+        <div class="mono-sample">ISSUE 014 — SOURCE: J. SLEEP RES., 2025 — N=1,204</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">05 — The Mark</div>
+    <h2>A growth ring that doubles as a data ring.</h2>
+    <div class="mark-showcase">
+      <div class="mark-box">
+        <svg width="180" height="180" viewBox="0 0 180 180">
+          <circle cx="90" cy="90" r="80" fill="none" stroke="#7C8B6F" stroke-opacity="0.5" stroke-width="1.5"/>
+          <circle cx="90" cy="90" r="63" fill="none" stroke="#7C8B6F" stroke-opacity="0.6" stroke-width="1.5"/>
+          <circle cx="90" cy="90" r="47" fill="none" stroke="#B8863B" stroke-opacity="0.8" stroke-width="2"/>
+          <circle cx="90" cy="90" r="32" fill="none" stroke="#7C8B6F" stroke-opacity="0.6" stroke-width="1.5"/>
+          <circle cx="90" cy="90" r="18" fill="none" stroke="#A85B3F" stroke-width="3"/>
+          <circle cx="90" cy="90" r="4" fill="#FBF9F4"/>
+        </svg>
+      </div>
+      <div class="mark-notes">
+        <p><strong>What it is:</strong> concentric rings, like a tree cross-section — each ring a year of growth. Read differently, it's also a radial data plot: a center point with bands moving outward.</p>
+        <p><strong>Why it fits:</strong> it's the one symbol that's honestly both things the newsletter is about — natural, grown-over-time wellness, and structured, measurable data — without forcing a leaf next to a circuit board.</p>
+        <p><strong>How it's used:</strong> full ring set as an app icon or podcast-style cover; single highlighted ring (rust) alone as a small bullet or citation marker inside the body of an issue.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">06 — Masthead in Use</div>
+    <h2>What the identity looks like at the top of an actual issue.</h2>
+    <div class="masthead-mockup">
+      <div class="masthead-top">
+        <div class="lockup">
+          <svg width="34" height="34" viewBox="0 0 90 90">
+            <circle cx="45" cy="45" r="40" fill="none" stroke="#7C8B6F" stroke-opacity="0.5" stroke-width="1"/>
+            <circle cx="45" cy="45" r="30" fill="none" stroke="#B8863B" stroke-opacity="0.7" stroke-width="1.5"/>
+            <circle cx="45" cy="45" r="19" fill="none" stroke="#A85B3F" stroke-width="2"/>
+            <circle cx="45" cy="45" r="4" fill="#FBF9F4"/>
+          </svg>
+          <div class="word">Root <em>&amp;</em> Signal</div>
+        </div>
+        <div class="issue">Issue 014 · July 09, 2026</div>
+      </div>
+      <div class="masthead-body">
+        <div class="kicker">This week's signal</div>
+        <h3>The wearable ring that predicts a cold three days early</h3>
+        <p>A new temperature-trend feature is catching illness before symptoms do — and the underlying study shows exactly how reliable that really is.</p>
+        <div class="citation-chip"><span class="dot"></span>Cited: Nature Digital Medicine, 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">07 — Content Pillars</div>
+    <h2>Four recurring sections, so every issue feels familiar.</h2>
+    <div class="pillars">
+      <div class="pillar">
+        <div class="num">01</div>
+        <h4>Tech Watch</h4>
+        <p>One new health device, app, or AI tool worth knowing about this week.</p>
+      </div>
+      <div class="pillar">
+        <div class="num">02</div>
+        <h4>The Evidence</h4>
+        <p>One study, explained plainly — what it actually found, and what it didn't.</p>
+      </div>
+      <div class="pillar">
+        <div class="num">03</div>
+        <h4>Small Shift</h4>
+        <p>One everyday habit change, sized to try this week, tied back to that evidence.</p>
+      </div>
+      <div class="pillar">
+        <div class="num">04</div>
+        <h4>Ask the Field</h4>
+        <p>A reader or practitioner question, answered with sources, not opinion.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="border-bottom:none;">
+  <div class="wrap">
+    <div class="eyebrow">08 — Voice &amp; Tone</div>
+    <h2>Warm enough to read at breakfast, rigorous enough to trust.</h2>
+    <div class="voice-table">
+      <div class="voice-col do">
+        <h4>Do</h4>
+        <ul>
+          <li>Name the actual source in plain language ("a 2025 Stanford sleep study" not "researchers say")</li>
+          <li>Use specific numbers over vague claims</li>
+          <li>Write like you're texting a smart friend, not presenting a paper</li>
+          <li>Say plainly when evidence is early or mixed</li>
+        </ul>
+      </div>
+      <div class="voice-col dont">
+        <h4>Don't</h4>
+        <ul>
+          <li>Use fear ("this common habit is destroying...") to earn a click</li>
+          <li>Call anything a "miracle," "hack," or "secret"</li>
+          <li>Bury the tip under jargon before getting to what to actually do</li>
+          <li>Cite a study without saying who ran it and roughly how big it was</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Root &amp; Signal — Brand Assets v1.0</p>
+</footer>
+
+</body>
+</html>

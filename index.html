@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Root &amp; Signal — Grounded health. Backed by data.</title>
+<meta name="description" content="A weekly newsletter about new health technology and everyday habits — every tip traced back to the study behind it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#263229;
+    --linen:#F3EEE2;
+    --sage:#7C8B6F;
+    --ochre:#B8863B;
+    --rust:#A85B3F;
+    --chalk:#FBF9F4;
+    --line: rgba(38,50,41,0.14);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--linen);
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    line-height:1.6;
+    position:relative;
+  }
+  /* paper grain */
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    pointer-events:none;
+    z-index:1;
+    opacity:.035;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 32px;}
+  h1,h2,h3{font-family:'Fraunces', serif; margin:0; color:var(--ink);}
+  a{color:inherit;}
+  img,svg{display:block;max-width:100%;}
+
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--rust);
+    display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:"";width:22px;height:1px;background:var(--rust);display:inline-block;flex-shrink:0;}
+
+  button, .btn{font-family:inherit;}
+  button:focus-visible, a:focus-visible, input:focus-visible{
+    outline:2px solid var(--ochre);
+    outline-offset:3px;
+  }
+
+  /* NAV */
+  .nav{
+    position:sticky; top:0; z-index:40;
+    background:rgba(243,238,226,0.86);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    padding-top:16px; padding-bottom:16px;
+  }
+  .nav-lockup{display:flex; align-items:center; gap:12px; text-decoration:none;}
+  .nav-lockup .word{font-family:'Fraunces', serif; font-size:19px; font-weight:600; color:var(--ink);}
+  .nav-lockup .word em{font-style:italic; font-weight:500; color:var(--ochre);}
+  .nav-right{display:flex; align-items:center; gap:22px;}
+  .nav-cta{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px; text-transform:uppercase; letter-spacing:.08em;
+    color:var(--chalk); background:var(--ink);
+    padding:10px 18px; border-radius:3px;
+    text-decoration:none;
+    transition:transform .18s ease, box-shadow .18s ease;
+    box-shadow:0 1px 2px rgba(38,50,41,.15);
+  }
+  .nav-cta:hover{transform:translateY(-1px); box-shadow:0 6px 14px -4px rgba(38,50,41,.35);}
+  .nav-cta:active{transform:translateY(0);}
+  .progress-ring{flex-shrink:0;}
+  .progress-ring circle.track{stroke:var(--line);}
+  .progress-ring circle.fill{
+    stroke:var(--rust);
+    stroke-linecap:round;
+    transform:rotate(-90deg);
+    transform-origin:50% 50%;
+    transition:stroke-dashoffset .1s linear;
+  }
+
+  /* HERO */
+  .hero{
+    padding:88px 0 96px;
+    border-bottom:1px solid var(--line);
+    position:relative;
+    overflow:hidden;
+  }
+  .hero .wrap{position:relative; z-index:2; display:grid; grid-template-columns:1.15fr 0.85fr; gap:40px; align-items:center;}
+  .ring-field{
+    justify-self:end;
+    width:100%; max-width:440px; height:auto;
+    opacity:.96;
+  }
+  .ring-field circle{
+    stroke-dasharray:1600;
+    stroke-dashoffset:1600;
+    animation:draw-ring 1.6s cubic-bezier(.22,.61,.36,1) forwards;
+  }
+  .ring-field circle:nth-of-type(1){animation-delay:.05s;}
+  .ring-field circle:nth-of-type(2){animation-delay:.18s;}
+  .ring-field circle:nth-of-type(3){animation-delay:.31s;}
+  .ring-field circle:nth-of-type(4){animation-delay:.44s;}
+  .ring-field circle:nth-of-type(5){animation-delay:.57s;}
+  .ring-field circle:nth-of-type(6){animation-delay:.7s; stroke-dasharray:none; stroke-dashoffset:0; animation:fade-dot .4s ease .95s backwards;}
+  @keyframes draw-ring{to{stroke-dashoffset:0;}}
+  @keyframes fade-dot{from{opacity:0; transform:scale(.4);} to{opacity:1; transform:scale(1);}}
+
+  .hero h1{
+    font-size:68px;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    line-height:1.03;
+  }
+  .hero h1 em{
+    font-style:italic;
+    font-weight:500;
+    color:var(--rust);
+  }
+  .hero p.lede{
+    max-width:480px;
+    font-size:18px;
+    margin-top:24px;
+    color:#3d4a3a;
+  }
+  .signup{
+    margin-top:34px;
+    display:flex;
+    gap:10px;
+    max-width:460px;
+  }
+  .signup input[type=email]{
+    flex:1;
+    min-width:0;
+    padding:14px 16px;
+    border-radius:3px;
+    border:1px solid var(--line);
+    background:var(--chalk);
+    font-family:'Work Sans', sans-serif;
+    font-size:15px;
+    color:var(--ink);
+  }
+  .signup input[type=email]::placeholder{color:#7c8873;}
+  .signup button{
+    background:var(--ochre);
+    color:var(--chalk);
+    border:none;
+    padding:14px 22px;
+    border-radius:3px;
+    font-size:14.5px;
+    font-weight:600;
+    cursor:pointer;
+    white-space:nowrap;
+    transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
+    box-shadow:0 1px 2px rgba(38,50,41,.12);
+  }
+  .signup button:hover{background:#a8792f; transform:translateY(-1px); box-shadow:0 8px 18px -6px rgba(184,134,59,.55);}
+  .signup button:active{transform:translateY(0);}
+  .signup-msg{
+    margin-top:14px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    color:var(--sage);
+    min-height:16px;
+  }
+  .signup-msg.success{color:var(--rust);}
+  .doc-meta{
+    margin-top:28px;
+    display:flex;
+    gap:28px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--sage);
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    flex-wrap:wrap;
+  }
+
+  section{padding:88px 0;}
+  .section-b{border-bottom:1px solid var(--line);}
+
+  /* QUOTE */
+  .quote-section{padding:96px 0; border-bottom:1px solid var(--line); text-align:center;}
+  .quote-section blockquote{
+    margin:0 auto;
+    max-width:760px;
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:32px;
+    line-height:1.35;
+    color:var(--ink);
+  }
+  .quote-section blockquote em{color:var(--rust); font-style:italic;}
+  .quote-section .quote-sub{
+    margin:22px auto 0;
+    max-width:520px;
+    font-size:15px;
+    color:#5c6a58;
+  }
+
+  section > .eyebrow{margin-bottom:16px; justify-content:center;}
+  section h2{font-size:34px; font-weight:600; max-width:620px;}
+  .center h2{margin:0 auto; text-align:center;}
+  section .intro{max-width:560px; margin-top:14px; color:#3d4a3a; font-size:16px;}
+  .center .intro{margin-left:auto; margin-right:auto; text-align:center;}
+
+  /* PILLARS */
+  .pillars{margin-top:44px; display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:4px; overflow:hidden;}
+  .pillar{background:var(--chalk); padding:30px 24px; transition:background .2s ease;}
+  .pillar:hover{background:#fffdf8;}
+  .pillar .num{font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--sage);}
+  .pillar h3{font-family:'Fraunces', serif; font-size:20px; font-weight:600; margin-top:12px;}
+  .pillar p{font-size:14px; margin-top:10px; color:#4a5648;}
+
+  /* ISSUE PREVIEW */
+  .masthead-mockup{
+    margin-top:40px;
+    background:var(--chalk);
+    border:1px solid var(--line);
+    border-radius:6px;
+    overflow:hidden;
+    box-shadow:0 24px 48px -28px rgba(38,50,41,.35);
+  }
+  .masthead-top{
+    background:var(--ink);
+    color:var(--chalk);
+    padding:26px 40px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    flex-wrap:wrap;
+  }
+  .masthead-top .lockup{display:flex; align-items:center; gap:14px;}
+  .masthead-top .word{font-family:'Fraunces', serif; font-size:22px; font-weight:600;}
+  .masthead-top .word em{font-style:italic; font-weight:500; color:var(--ochre);}
+  .masthead-top .issue{font-family:'IBM Plex Mono', monospace; font-size:11px; color:#cdd6c6; text-transform:uppercase; letter-spacing:.08em;}
+  .masthead-body{padding:40px;}
+  .masthead-body .kicker{font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--rust); text-transform:uppercase; letter-spacing:.1em;}
+  .masthead-body h3{font-size:28px; margin-top:12px; max-width:480px;}
+  .masthead-body p{font-size:15px; max-width:460px; margin-top:14px; color:#3d4a3a;}
+  .citation-chip{
+    display:inline-flex; align-items:center; gap:8px;
+    margin-top:20px;
+    background:var(--linen);
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:7px 16px 7px 10px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    color:#3d4a3a;
+  }
+  .citation-chip .dot{width:8px;height:8px;border-radius:50%;background:var(--sage); flex-shrink:0;}
+
+  /* COMPARISON */
+  .compare{margin-top:44px; display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:4px; overflow:hidden;}
+  .compare-col{background:var(--chalk); padding:34px 36px;}
+  .compare-col h4{font-family:'IBM Plex Mono', monospace; font-size:11.5px; text-transform:uppercase; letter-spacing:.1em; margin:0 0 20px;}
+  .compare-col.typical h4{color:#8a8073;}
+  .compare-col.us h4{color:var(--rust);}
+  .compare-line{
+    padding:14px 0;
+    border-top:1px solid var(--line);
+    font-size:15px;
+  }
+  .compare-line:first-of-type{border-top:none;}
+  .compare-col.typical .compare-line{color:#948b7d; font-style:italic; text-decoration:line-through; text-decoration-color:#c9beac; text-decoration-thickness:1px;}
+  .compare-col.us .compare-line{color:var(--ink); font-weight:500;}
+  .compare-col.us .compare-line span{color:var(--rust); font-family:'IBM Plex Mono', monospace; font-weight:400; font-size:13px;}
+
+  /* FINAL CTA */
+  .final-cta{padding:110px 0; text-align:center; background:var(--ink); color:var(--chalk); position:relative; overflow:hidden;}
+  .final-cta .wrap{position:relative; z-index:2;}
+  .final-cta .mini-ring{margin:0 auto 26px;}
+  .final-cta h2{color:var(--chalk); font-size:40px; max-width:640px; margin:0 auto; text-align:center;}
+  .final-cta p{color:#cdd6c6; max-width:460px; margin:18px auto 0; font-size:16px;}
+  .final-cta .signup{margin:36px auto 0; justify-content:center;}
+  .final-cta .signup input[type=email]{background:#2f3d31; border-color:rgba(251,249,244,.16); color:var(--chalk);}
+  .final-cta .signup input[type=email]::placeholder{color:#9fac97;}
+  .final-cta .signup-msg{margin-left:auto; margin-right:auto;}
+
+  footer{padding:56px 0; text-align:center;}
+  footer .foot-mark{margin:0 auto 16px;}
+  footer .word{font-family:'Fraunces', serif; font-size:18px; font-weight:600;}
+  footer .word em{font-style:italic; color:var(--ochre);}
+  footer p{font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--sage); text-transform:uppercase; letter-spacing:.1em; margin-top:10px;}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .ring-field circle{animation:none; stroke-dashoffset:0;}
+    .progress-ring circle.fill{transition:none;}
+    .nav-cta:hover, .signup button:hover{transform:none;}
+  }
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr; text-align:left;}
+    .ring-field{justify-self:start; max-width:280px; opacity:.5; margin-top:24px;}
+    .hero h1{font-size:48px;}
+    .pillars{grid-template-columns:repeat(2,1fr);}
+    .compare{grid-template-columns:1fr;}
+  }
+  @media (max-width:640px){
+    .nav-right{gap:14px;}
+    .hero{padding:56px 0 64px;}
+    .hero h1{font-size:38px;}
+    section{padding:64px 0;}
+    .quote-section blockquote{font-size:24px;}
+    .pillars{grid-template-columns:1fr;}
+    .signup{flex-direction:column;}
+    .masthead-top{padding:22px 24px;}
+    .masthead-body{padding:28px 24px;}
+    .final-cta h2{font-size:30px;}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="nav-lockup" href="#top">
+      <svg width="26" height="26" viewBox="0 0 90 90">
+        <circle cx="45" cy="45" r="40" fill="none" stroke="#7C8B6F" stroke-opacity="0.5" stroke-width="2"/>
+        <circle cx="45" cy="45" r="30" fill="none" stroke="#B8863B" stroke-opacity="0.7" stroke-width="3"/>
+        <circle cx="45" cy="45" r="19" fill="none" stroke="#A85B3F" stroke-width="4"/>
+        <circle cx="45" cy="45" r="4" fill="#263229"/>
+      </svg>
+      <span class="word">Root <em>&amp;</em> Signal</span>
+    </a>
+    <div class="nav-right">
+      <svg class="progress-ring" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+        <circle class="track" cx="14" cy="14" r="11" fill="none" stroke-width="2"/>
+        <circle id="scrollFill" class="fill" cx="14" cy="14" r="11" fill="none" stroke-width="2" stroke-dasharray="69.1" stroke-dashoffset="69.1"/>
+      </svg>
+      <a class="nav-cta" href="#subscribe">Subscribe</a>
+    </div>
+  </div>
+</nav>
+
+<div class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">The Newsletter</div>
+      <h1 style="margin-top:18px;">Grounded health.<br>Backed by <em>data</em>.</h1>
+      <p class="lede">A weekly read on new health technology and everyday habits — every recommendation traced back to the study behind it. No hacks. No hype. Just what's actually worth trying.</p>
+
+      <form class="signup" id="heroForm" novalidate>
+        <label for="heroEmail" style="position:absolute; width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">Email address</label>
+        <input id="heroEmail" type="email" placeholder="you@email.com" required>
+        <button type="submit">Get the Signal →</button>
+      </form>
+      <div class="signup-msg" id="heroMsg" aria-live="polite"></div>
+
+      <div class="doc-meta">
+        <span>Free, always</span>
+        <span>Every Thursday</span>
+        <span>Read by 2,400+ practitioners</span>
+      </div>
+    </div>
+
+    <svg class="ring-field" viewBox="0 0 520 520" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="260" cy="260" r="230" fill="none" stroke="#7C8B6F" stroke-opacity="0.4" stroke-width="1.5"/>
+      <circle cx="260" cy="260" r="190" fill="none" stroke="#7C8B6F" stroke-opacity="0.45" stroke-width="1.5"/>
+      <circle cx="260" cy="260" r="150" fill="none" stroke="#B8863B" stroke-opacity="0.6" stroke-width="2"/>
+      <circle cx="260" cy="260" r="112" fill="none" stroke="#7C8B6F" stroke-opacity="0.45" stroke-width="1.5"/>
+      <circle cx="260" cy="260" r="76" fill="none" stroke="#A85B3F" stroke-opacity="0.8" stroke-width="2.5"/>
+      <circle cx="260" cy="260" r="10" fill="#A85B3F"/>
+    </svg>
+  </div>
+</div>
+
+<div class="quote-section">
+  <div class="wrap">
+    <blockquote>For readers who want to feel better <em>without falling for the next fad.</em></blockquote>
+    <p class="quote-sub">Unlike biohacking newsletters that chase novelty, we chase evidence first — then hand you the one thing worth doing about it.</p>
+  </div>
+</div>
+
+<section class="section-b center">
+  <div class="wrap">
+    <div class="eyebrow">Inside Every Issue</div>
+    <h2>Four sections. Same order, every week.</h2>
+    <p class="intro">Knowing what's coming is part of the trust. Here's the shape of every issue, no matter what it's about.</p>
+    <div class="pillars">
+      <div class="pillar">
+        <div class="num">01</div>
+        <h3>Tech Watch</h3>
+        <p>One new health device, app, or AI tool actually worth knowing about this week.</p>
+      </div>
+      <div class="pillar">
+        <div class="num">02</div>
+        <h3>The Evidence</h3>
+        <p>One study, explained plainly — what it found, and just as important, what it didn't.</p>
+      </div>
+      <div class="pillar">
+        <div class="num">03</div>
+        <h3>Small Shift</h3>
+        <p>One everyday habit change, sized to try this week, tied straight back to that evidence.</p>
+      </div>
+      <div class="pillar">
+        <div class="num">04</div>
+        <h3>Ask the Field</h3>
+        <p>A reader or practitioner question, answered with sources — not opinion.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-b">
+  <div class="wrap">
+    <div class="eyebrow">A Peek Inside</div>
+    <h2>What issue 014 looked like.</h2>
+    <div class="masthead-mockup">
+      <div class="masthead-top">
+        <div class="lockup">
+          <svg width="30" height="30" viewBox="0 0 90 90">
+            <circle cx="45" cy="45" r="40" fill="none" stroke="#7C8B6F" stroke-opacity="0.5" stroke-width="1"/>
+            <circle cx="45" cy="45" r="30" fill="none" stroke="#B8863B" stroke-opacity="0.7" stroke-width="1.5"/>
+            <circle cx="45" cy="45" r="19" fill="none" stroke="#A85B3F" stroke-width="2"/>
+            <circle cx="45" cy="45" r="4" fill="#FBF9F4"/>
+          </svg>
+          <div class="word">Root <em>&amp;</em> Signal</div>
+        </div>
+        <div class="issue">Issue 014 · July 09, 2026</div>
+      </div>
+      <div class="masthead-body">
+        <div class="kicker">This week's signal</div>
+        <h3>The wearable ring that predicts a cold three days early</h3>
+        <p>A new temperature-trend feature is catching illness before symptoms do — and the underlying study shows exactly how reliable that really is, and for whom.</p>
+        <div class="citation-chip"><span class="dot"></span>Cited: Nature Digital Medicine, 2026 · N=1,204</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-b center">
+  <div class="wrap">
+    <div class="eyebrow">Not This</div>
+    <h2>We write the headline you'd actually forward.</h2>
+    <div class="compare">
+      <div class="compare-col typical">
+        <h4>Typical wellness newsletter</h4>
+        <div class="compare-line">This one common habit is destroying your sleep.</div>
+        <div class="compare-line">Researchers say this supplement is a total game-changer.</div>
+        <div class="compare-line">The secret biohack elite athletes don't want you to know.</div>
+        <div class="compare-line">New study "proves" this device works — trust us.</div>
+      </div>
+      <div class="compare-col us">
+        <h4>Root &amp; Signal</h4>
+        <div class="compare-line">A 2025 Stanford sleep study found the real driver — <span>J. Sleep Res.</span></div>
+        <div class="compare-line">Here's what a 90-person trial actually showed, and where it fell short.</div>
+        <div class="compare-line">One small, doable shift, worth trying this week.</div>
+        <div class="compare-line">Early evidence, honestly labeled as early — <span>N=1,204</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta" id="subscribe">
+  <div class="wrap">
+    <svg class="mini-ring" width="56" height="56" viewBox="0 0 90 90" aria-hidden="true">
+      <circle cx="45" cy="45" r="40" fill="none" stroke="#7C8B6F" stroke-opacity="0.5" stroke-width="1.5"/>
+      <circle cx="45" cy="45" r="30" fill="none" stroke="#B8863B" stroke-opacity="0.75" stroke-width="2"/>
+      <circle cx="45" cy="45" r="19" fill="none" stroke="#A85B3F" stroke-width="2.5"/>
+      <circle cx="45" cy="45" r="4" fill="#FBF9F4"/>
+    </svg>
+    <h2>Read the next issue before everyone else does.</h2>
+    <p>Join 2,400+ health-curious readers who'd rather know the study than chase the trend.</p>
+    <form class="signup" id="ctaForm" novalidate>
+      <label for="ctaEmail" style="position:absolute; width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">Email address</label>
+      <input id="ctaEmail" type="email" placeholder="you@email.com" required>
+      <button type="submit">Get the Signal →</button>
+    </form>
+    <div class="signup-msg" id="ctaMsg" aria-live="polite" style="text-align:center;"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <svg class="foot-mark" width="30" height="30" viewBox="0 0 90 90" aria-hidden="true">
+      <circle cx="45" cy="45" r="40" fill="none" stroke="#7C8B6F" stroke-opacity="0.5" stroke-width="1"/>
+      <circle cx="45" cy="45" r="30" fill="none" stroke="#B8863B" stroke-opacity="0.7" stroke-width="1.5"/>
+      <circle cx="45" cy="45" r="19" fill="none" stroke="#A85B3F" stroke-width="2"/>
+      <circle cx="45" cy="45" r="4" fill="#263229"/>
+    </svg>
+    <div class="word">Root <em>&amp;</em> Signal</div>
+    <p>Grounded health. Backed by data. · Issue 015 lands Thursday.</p>
+  </div>
+</footer>
+
+<script>
+  // scroll-linked ring progress — echoes the mark's own logic: rings as a radial data plot
+  var fillCircle = document.getElementById('scrollFill');
+  var CIRC = 69.1;
+  function updateRing(){
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - doc.clientHeight;
+    var pct = max > 0 ? Math.min(1, doc.scrollTop / max) : 0;
+    fillCircle.setAttribute('stroke-dashoffset', String(CIRC * (1 - pct)));
+  }
+  document.addEventListener('scroll', updateRing, {passive:true});
+  updateRing();
+
+  function wireForm(formId, msgId){
+    var form = document.getElementById(formId);
+    var msg = document.getElementById(msgId);
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var input = form.querySelector('input[type=email]');
+      if(!input.value || !input.checkValidity()){
+        msg.textContent = 'Enter a valid email to subscribe.';
+        msg.classList.remove('success');
+        input.focus();
+        return;
+      }
+      msg.textContent = "You're in — check your inbox to confirm.";
+      msg.classList.add('success');
+      form.reset();
+    });
+  }
+  wireForm('heroForm','heroMsg');
+  wireForm('ctaForm','ctaMsg');
+</script>
+
+</body>
+</html>
